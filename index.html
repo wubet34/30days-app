@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="30-Day Tracker" />
+  <meta name="description" content="Track your 30-day transformation journey across body, coding, movement, discipline, and social habits." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <title>30-Day Transformation Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- SPLASH SCREEN -->
+  <div id="splash" class="splash">
+    <div class="splash-inner">
+      <div class="splash-icon">⚡</div>
+      <h1 class="splash-title">30-DAY<br/>TRANSFORMATION</h1>
+      <p class="splash-sub">Track. Build. Become.</p>
+      <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="app" class="app hidden">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-top">
+        <div class="brand">
+          <span class="brand-icon">⚡</span>
+          <span class="brand-name">TRANSFORM</span>
+        </div>
+        <div class="header-meta">
+          <div class="streak-badge" id="streakBadge">
+            <span class="streak-fire">🔥</span>
+            <span id="streakCount">0</span>
+          </div>
+          <div class="xp-badge" id="xpBadge">
+            <span class="xp-label">XP</span>
+            <span id="xpCount">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE BANNER -->
+      <div class="phase-banner" id="phaseBanner">
+        <span class="phase-label" id="phaseLabel">RESET PHASE</span>
+        <span class="phase-days" id="phaseDays">Days 1–10</span>
+      </div>
+
+      <!-- OVERALL PROGRESS -->
+      <div class="overall-progress">
+        <div class="progress-labels">
+          <span class="prog-text">Overall Progress</span>
+          <span class="prog-pct" id="overallPct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="overallFill" style="width:0%"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- DAY NAVIGATION -->
+    <nav class="day-nav">
+      <button class="nav-btn" id="prevBtn" onclick="navigateDay(-1)">‹ Prev</button>
+      <div class="day-center">
+        <div class="day-number" id="dayNumber">Day 1</div>
+        <div class="day-date" id="dayDate"></div>
+      </div>
+      <button class="nav-btn" id="nextBtn" onclick="navigateDay(1)">Next ›</button>
+    </nav>
+
+    <!-- MOTIVATIONAL QUOTE -->
+    <div class="quote-card" id="quoteCard">
+      <p id="quoteText">Every rep counts. Every line of code counts. Every step counts.</p>
+    </div>
+
+    <!-- DAILY PROGRESS -->
+    <div class="daily-progress-wrap">
+      <div class="daily-progress-labels">
+        <span>Today's Progress</span>
+        <span id="dailyPct">0 / 5</span>
+      </div>
+      <div class="daily-track">
+        <div class="daily-fill" id="dailyFill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <!-- TASKS -->
+    <main class="tasks-grid" id="tasksGrid">
+      <!-- dynamically rendered -->
+    </main>
+
+    <!-- DAY COMPLETE BANNER -->
+    <div class="complete-banner hidden" id="completeBanner">
+      <div class="complete-inner">
+        <div class="complete-icon">🏆</div>
+        <div class="complete-text">
+          <strong>Day Complete!</strong>
+          <span>+100 XP earned</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <nav class="bottom-nav">
+      <button class="bnav-btn active" id="bnav-today" onclick="showView('today')">
+        <span class="bnav-icon">📅</span>
+        <span class="bnav-label">Today</span>
+      </button>
+      <button class="bnav-btn" id="bnav-overview" onclick="showView('overview')">
+        <span class="bnav-icon">📊</span>
+        <span class="bnav-label">Overview</span>
+      </button>
+      <button class="bnav-btn" id="bnav-stats" onclick="showView('stats')">
+        <span class="bnav-icon">🏅</span>
+        <span class="bnav-label">Stats</span>
+      </button>
+    </nav>
+
+    <!-- OVERVIEW VIEW -->
+    <div class="view-panel hidden" id="view-overview">
+      <div class="panel-header">
+        <h2>30-Day Map</h2>
+        <p>Your full journey at a glance</p>
+      </div>
+      <div class="day-grid" id="dayGrid"></div>
+    </div>
+
+    <!-- STATS VIEW -->
+    <div class="view-panel hidden" id="view-stats">
+      <div class="panel-header">
+        <h2>Stats & Achievements</h2>
+        <p>Your transformation metrics</p>
+      </div>
+      <div class="stats-grid" id="statsGrid"></div>
+      <div class="achievements" id="achievementsGrid"></div>
+    </div>
+
+  </div>
+
+  <!-- INSTALL PROMPT -->
+  <div class="install-toast hidden" id="installToast">
+    <div class="install-content">
+      <span class="install-icon">📲</span>
+      <div>
+        <strong>Install App</strong>
+        <p>Add to Home Screen for the full experience</p>
+      </div>
+    </div>
+    <div class="install-actions">
+      <button class="install-btn" id="installBtn">Install</button>
+      <button class="install-dismiss" id="dismissInstall">✕</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
